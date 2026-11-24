@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Paara Utshob — Invitation Poster (Two-Panel Design)\n\n## LEFT PANEL (Front Cover)\n\n**Logo & Branding:**\n- Curved text above logo: **\"Changing Country through Communities\"**\n- Logo: **PAARA UTSHOB** (buildings, sun, tree, and silhouettes of an adult and child planting)\n- Tagline: **\"Celebrating the Spirit of Kindness & Care\"**\n\n**Main Invitation Text:**\n- **\"You are invited\"** (large white script on green brushstroke banner)\n\n**Event Zone Signposts (arrow-shaped signs on wooden fence):**\n1. **Food & Beverages** (red)\n2. **Arts & Crafts** (blue)\n3. **Kids Zone** (yellow)\n4. **Wellness** (green)\n5. **Community Initiatives** (purple)\n\n**Date & Venue:**\n- 📅 **4 Dec, 2026**\n- 📍 **Baridhara Diplomatic Zone**\n\n**Footer Partnerships:**\n- **\"In Collaboration\"** — Baridhara Society logo\n- **\"heroes for all\"** — \"Warriors of Change\" logo\n- **\"In Association With\"** — circular green government/city authority emblem (Dhaka North City Corporation-style seal)\n\n## RIGHT PANEL (Invitation Details)\n\n- Curved text: **\"Changing Country through Communities\"**\n- Logo: **PAARA UTSHOB**\n\n**Body Text:**\n> Come and enjoy the day with family & friends\n>\n> **Date: 4 December 2026**\n> Inauguration: **11:00 AM**\n> Venue: **Rd. 2 & 3, Baridhara Diplomatic Zone**\n\n**Boxed Highlights:**\n> **The Only Street Fest in Dhaka that Includes:**\n> Fun Carnival Games | Pet Parade Show | Kindness Corner\n> Ventriloquist | Puppet Show | Parrot Fortune Telling\n> Storytelling | Crafting & Art | Well-Being Sessions\n> Street Games | Unique Food | Local Handicrafts\n> Stage Shows and More…..\n\n> Your presence will make our celebration even more meaningful.\n>\n> With warm regards,\n> **Heroes for All**\n\n**RSVP:**\n- **RSVP : 01320-760644**\n- QR code — caption: **\"Scan for More\"**\n\n## Visual Theme & Design\n- **Style:** Festive community street-festival illustration; cartoon-style logo with realistic illustrated crowd scene\n- **Colors:** Vibrant multicolor — bright blue sky, green arch/banner, yellow sun accents, red/green logo text, colorful bunting flags, pink bougainvillea flowers\n- **Left panel:** Wooden gate entrance framing a lively street fair with families, stalls, and a Bengali sign (\"জামাইয়াত\"–style script visible)\n- **Right panel:** Soft cream/beige background with subtle watercolor leaf and heart motifs; arch-shaped cream frame; sunny logo with buildings and tree\n- **Decorative elements:** Triangle pennant banners, string lights, floral borders, yellow calendar and red location pin icons",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795550867,
+  "id": "20261125040741227ee817aa634648",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261125040741227ee817aa634648",
+  "usage": {
+    "completion_tokens": 662,
+    "completion_tokens_details": {
+      "reasoning_tokens": 661
+    },
+    "prompt_tokens": 2401,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3063
+  }
+}

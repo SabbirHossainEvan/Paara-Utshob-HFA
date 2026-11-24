@@ -1,0 +1,457 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-playfair);
+  --font-script: var(--font-caveat);
+  --font-shadow: var(--font-shadow);
+  --font-bitter: var(--font-bitter);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Festive cream + warm gold + emerald theme inspired by Paara Utshob poster */
+  --background: #fdf8ee;
+  --foreground: #2d2417;
+  --card: #fffdf7;
+  --card-foreground: #2d2417;
+  --popover: #fffdf7;
+  --popover-foreground: #2d2417;
+  --primary: #1b6b3a;
+  --primary-foreground: #fffdf7;
+  --secondary: #fbe9c4;
+  --secondary-foreground: #4a2c0f;
+  --muted: #f3e8d0;
+  --muted-foreground: #7a6249;
+  --accent: #d62828;
+  --accent-foreground: #fffdf7;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #ead9b6;
+  --input: #ead9b6;
+  --ring: #1b6b3a;
+  --chart-1: #1b6b3a;
+  --chart-2: #d62828;
+  --chart-3: #f4a93d;
+  --chart-4: #2a7de1;
+  --chart-5: #8e44ad;
+  --sidebar: #fffdf7;
+  --sidebar-foreground: #2d2417;
+  --sidebar-primary: #1b6b3a;
+  --sidebar-primary-foreground: #fffdf7;
+  --sidebar-accent: #fbe9c4;
+  --sidebar-accent-foreground: #4a2c0f;
+  --sidebar-border: #ead9b6;
+  --sidebar-ring: #1b6b3a;
+}
+
+.dark {
+  --background: #1a1410;
+  --foreground: #fdf8ee;
+  --card: #261c14;
+  --card-foreground: #fdf8ee;
+  --popover: #261c14;
+  --popover-foreground: #fdf8ee;
+  --primary: #f4a93d;
+  --primary-foreground: #1a1410;
+  --secondary: #3a2c1f;
+  --secondary-foreground: #fdf8ee;
+  --muted: #3a2c1f;
+  --muted-foreground: #b9a487;
+  --accent: #d62828;
+  --accent-foreground: #fdf8ee;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #3a2c1f;
+  --input: #3a2c1f;
+  --ring: #f4a93d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-poppins), sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ========= Custom decorative styles ========= */
+
+/* Subtle paper grain / watercolor texture */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(244, 169, 61, 0.05) 0, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(214, 40, 40, 0.04) 0, transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(27, 107, 58, 0.05) 0, transparent 50%);
+}
+
+/* Hand-painted banner underline */
+.brush-underline {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'><path d='M2 6 Q 40 2 80 6 T 160 7 T 198 5' fill='none' stroke='%23d62828' stroke-width='3' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 8px;
+  padding-bottom: 12px;
+}
+
+/* String lights twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px 2px currentColor; }
+  50% { opacity: 0.4; box-shadow: 0 0 4px 1px currentColor; }
+}
+.twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* Floating motion */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+.float-anim {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pennant sway */
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.sway-anim {
+  transform-origin: top center;
+  animation: sway 4s ease-in-out infinite;
+}
+
+/* Curved text path */
+.curved-text {
+  font-family: var(--font-caveat), cursive;
+}
+
+/* Scroll-triggered fade-glow */
+.text-glow-gold {
+  text-shadow: 0 0 18px rgba(244, 169, 61, 0.55), 0 0 6px rgba(244, 169, 61, 0.4);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 16px rgba(214, 40, 40, 0.45);
+}
+
+/* Gradient text */
+.gradient-festive {
+  background: linear-gradient(95deg, #1b6b3a 0%, #f4a93d 45%, #d62828 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gate / arch border */
+.arch-border {
+  border-top-left-radius: 50% 22%;
+  border-top-right-radius: 50% 22%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f3e8d0;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1b6b3a, #f4a93d);
+  border-radius: 10px;
+}
+
+/* Section heading script accent */
+.script-heading {
+  font-family: var(--font-shadow), cursive;
+  letter-spacing: 0.02em;
+}
+
+/* Decorative dashed fence line */
+.fence-divider {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #8b5a2b 0px,
+    #8b5a2b 14px,
+    transparent 14px,
+    transparent 22px
+  );
+  height: 2px;
+}
+
+/* Confetti container */
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  top: -20px;
+  opacity: 0.9;
+  will-change: transform, opacity;
+}
+
+/* Petals falling */
+@keyframes petal-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+.petal-fall {
+  animation: petal-fall linear infinite;
+}
+
+/* Smooth page scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar on hero transitions */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========= New animation additions ========= */
+
+/* Sun ray rotation */
+@keyframes ray-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.ray-spin {
+  animation: ray-spin 30s linear infinite;
+  transform-origin: center;
+}
+
+/* Butterfly path flight */
+@keyframes butterfly {
+  0%   { transform: translate(0, 0) scaleX(1); }
+  25%  { transform: translate(40px, -20px) scaleX(-1); }
+  50%  { transform: translate(80px, 0) scaleX(1); }
+  75%  { transform: translate(40px, 20px) scaleX(-1); }
+  100% { transform: translate(0, 0) scaleX(1); }
+}
+.butterfly-anim {
+  animation: butterfly 14s ease-in-out infinite;
+}
+
+/* Wing flap (used inside butterfly SVG) */
+@keyframes wing-flap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.4); }
+}
+.wing-flap {
+  animation: wing-flap 0.25s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Bird flying across */
+@keyframes bird-fly {
+  0%   { transform: translate(-10vw, 0) translateY(0); }
+  50%  { transform: translate(50vw, -30px) translateY(0); }
+  100% { transform: translate(110vw, 10px) translateY(0); }
+}
+.bird-fly {
+  animation: bird-fly linear infinite;
+}
+
+/* Pulse ring (for pins) */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Slow spin (for compass, decorative wheels) */
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.slow-spin {
+  animation: slow-spin 20s linear infinite;
+}
+
+/* Shimmer text */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #1b6b3a 0%,
+    #1b6b3a 35%,
+    #f4a93d 50%,
+    #1b6b3a 65%,
+    #1b6b3a 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Bounce-in keyframe (used by framer variants fallback) */
+@keyframes pop-in {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop-in {
+  animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Rising lanterns (footer) */
+@keyframes rise {
+  0%   { transform: translateY(40px); opacity: 0; }
+  20%  { opacity: 0.9; }
+  100% { transform: translateY(-200px); opacity: 0; }
+}
+.rise-anim {
+  animation: rise linear infinite;
+}
+
+/* Marquee (between sections) */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+/* Wave (for bunting string) */
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* Glow pulse for QR */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(27, 107, 58, 0.4), 0 0 18px 4px rgba(244,169,61,0.25); }
+  50%      { box-shadow: 0 0 0 14px rgba(27, 107, 58, 0), 0 0 30px 8px rgba(244,169,61,0.45); }
+}
+.glow-pulse {
+  animation: glow-pulse 2.6s ease-in-out infinite;
+}
+
+/* Flip card 3D */
+.flip-3d {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Underline draw */
+@keyframes draw-line {
+  0%   { width: 0; }
+  100% { width: 100%; }
+}
+
+/* Floating heart */
+@keyframes float-up-fade {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
+}
+.float-up-fade {
+  animation: float-up-fade 4s ease-out forwards;
+}
+
+/* Typewriter caret */
+@keyframes blink {
+  0%, 50%  { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  background: currentColor;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+/* Subtle parallax wrapper */
+.parallax-wrap {
+  will-change: transform;
+}
+
+/* Path drawing for SVG road maps */
+@keyframes draw-stroke {
+  to { stroke-dashoffset: 0; }
+}
+.draw-stroke {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw-stroke 2.4s ease-out forwards;
+}
+
+/* Hover lift utility */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 32px -12px rgba(45, 36, 23, 0.25);
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .twinkle, .float-anim, .sway-anim, .petal-fall, .ray-spin,
+  .butterfly-anim, .wing-flap, .bird-fly, .pulse-ring, .slow-spin,
+  .shimmer-text, .rise-anim, .marquee-track, .glow-pulse,
+  .float-up-fade, .caret {
+    animation: none !important;
+  }
+}
+
