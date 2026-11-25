@@ -12,79 +12,66 @@ const HIGHLIGHTS = [
   {
     icon: Gamepad2,
     title: "Fun Carnival Games",
-    desc: "Ring toss, balloon darts, fishing games, and classic fairground favourites for all ages.",
     color: "#d62828",
   },
   {
     icon: Dog,
     title: "Pet Parade Show",
-    desc: "Dress up your furry friends and parade them down the Baridhara promenade with prizes to win.",
     color: "#f4a93d",
   },
   {
     icon: HeartHandshake,
     title: "Kindness Corner",
-    desc: "A quiet corner dedicated to community kindness — write a thank-you note, give a gift, share a story.",
     color: "#1b6b3a",
   },
   {
     icon: User,
     title: "Ventriloquist",
-    desc: "Watch a master ventriloquist breathe life into puppets that talk, sing, and banter with the crowd.",
     color: "#8e44ad",
   },
   {
     icon: Theater,
     title: "Puppet Show",
-    desc: "Traditional Bengali puppet theatre brings folk tales to life with music, colour, and laughter.",
     color: "#2a7de1",
   },
   {
     icon: Bird,
     title: "Parrot Fortune Telling",
-    desc: "A parrot picks your fortune card — a beloved street tradition that has charmed generations.",
     color: "#e67e22",
   },
   {
     icon: BookOpen,
     title: "Storytelling",
-    desc: "Gather round as storytellers spin tales of old Dhaka, kind kings, and curious adventures.",
     color: "#16a085",
   },
   {
     icon: Palette,
     title: "Crafting & Art",
-    desc: "Hands-on workshops in painting, pottery, and traditional Bengali craft techniques.",
     color: "#c0392b",
   },
   {
     icon: Sparkles,
     title: "Well-Being Sessions",
-    desc: "Short guided sessions on mindfulness, gentle yoga, and community wellness — open to all.",
     color: "#27ae60",
   },
   {
     icon: Dice5,
     title: "Street Games",
-    desc: "Kanamachi, gollachut, ludu, and other street games that bring back childhood memories.",
     color: "#2980b9",
   },
   {
     icon: UtensilsCrossed,
     title: "Unique Food",
-    desc: "From pitha to fuchka, biryani to bhapa — sample unique flavours from across Bangladesh.",
     color: "#e74c3c",
   },
   {
     icon: Hammer,
     title: "Local Handicrafts",
-    desc: "Browse stalls of jute, clay, nakshi kantha, and contemporary crafts by local artisans.",
     color: "#d35400",
   },
   {
     icon: Music,
     title: "Stage Shows",
-    desc: "Live music, dance, and cultural performances on the main stage through the entire day.",
     color: "#9b59b6",
   },
 ];
@@ -106,7 +93,6 @@ export default function HighlightsSection() {
               key={h.title}
               icon={<Icon className="w-7 h-7" />}
               title={h.title}
-              desc={h.desc}
               color={h.color}
               index={i}
             />
@@ -138,13 +124,11 @@ export default function HighlightsSection() {
 function HighlightCard({
   icon,
   title,
-  desc,
   color,
   index,
 }: {
   icon: React.ReactNode;
   title: string;
-  desc: string;
   color: string;
   index: number;
 }) {
@@ -201,9 +185,6 @@ function HighlightCard({
       <h3 className="font-[family-name:var(--font-playfair)] font-bold text-xl text-foreground mb-2">
         {title}
       </h3>
-      <p className="text-muted-foreground text-sm leading-relaxed">
-        {desc}
-      </p>
       {/* Bottom accent line draws in */}
       <motion.div
         initial={{ width: 0 }}

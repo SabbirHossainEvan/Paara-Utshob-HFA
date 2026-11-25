@@ -41,7 +41,7 @@ export default function Home() {
           "Local Handicrafts",
         ]}
       />
-      <Zones />
+      {/* <Zones /> */}
       <Venue />
       <MarqueeBanner
         items={[

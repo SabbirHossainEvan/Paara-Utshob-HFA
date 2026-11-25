@@ -227,7 +227,7 @@ export default function Hero() {
             transition={{ duration: 0.6 }}
           />
           <span className="relative">
-            {opened ? "The gate is open" : "Open the gate"}
+            {opened ? "Gate Opened" : "Open The Gate of Kindnes"}
           </span>
           <motion.span
             animate={{ y: [0, 4, 0] }}
