@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
@@ -24,6 +24,7 @@ export default function Hero() {
   const titleY = useTransform(scrollYProgress, [0, 0.08], [0, -60]);
   const titleOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const [opened, setOpened] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     document.documentElement.style.overflow = opened ? "" : "hidden";
@@ -95,7 +96,7 @@ export default function Hero() {
         style={{ scale: gateScale, opacity: gateOpacity }}
         className="absolute inset-x-0 bottom-0 z-10"
       >
-        <WoodenGate opened={opened} />
+        <WoodenGate opened={opened} prefersReducedMotion={Boolean(prefersReducedMotion)} />
       </motion.div>
 
       <motion.div
@@ -217,6 +218,7 @@ export default function Hero() {
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setOpened(true)}
+          aria-expanded={opened}
           className="mt-10 group relative inline-flex items-center gap-2 px-7 py-3 rounded-full bg-foreground text-background font-semibold shadow-lg hover:shadow-2xl transition-all overflow-hidden"
         >
           {/* Ripple effect on hover */}
@@ -234,7 +236,6 @@ export default function Hero() {
             transition={{ duration: 1.5, repeat: Infinity }}
             className="relative"
           >
-            <ChevronDown className="w-4 h-4" />
           </motion.span>
         </motion.button>
       </motion.div>
@@ -280,11 +281,17 @@ function PinIcon() {
   );
 }
 
-function WoodenGate({ opened }: { opened: boolean }) {
+function WoodenGate({
+  opened,
+  prefersReducedMotion,
+}: {
+  opened: boolean;
+  prefersReducedMotion: boolean;
+}) {
   return (
-    <div className="relative w-full h-[55vh] pointer-events-none">
+    <div className="relative mx-auto w-[96%] max-w-[1500px] h-[48vh] min-h-[320px] max-h-[590px] [perspective:1800px] pointer-events-none">
       {/* Festival scene behind the gate, revealed when opened */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-x-[3%] inset-y-0 overflow-hidden rounded-t-[2.5rem] border-x border-t border-[#f5d898]/70 shadow-[0_-18px_70px_rgba(38,25,12,0.16)]">
         <div className="absolute inset-0 bg-gradient-to-b from-[#f3e3c0] via-[#e8c989] to-[#c79a5d]" />
         {/* Crowd silhouette */}
         <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" className="absolute bottom-0 w-full h-1/2">
@@ -347,57 +354,54 @@ function WoodenGate({ opened }: { opened: boolean }) {
         </svg>
       </div>
 
-      {/* Archway frame */}
-      <div className="absolute inset-x-0 bottom-0 h-full flex justify-center pointer-events-none">
-        <div className="w-[90%] max-w-5xl h-full arch-border bg-gradient-to-b from-transparent to-[#5a3b22]/40" />
+      {/* Illuminated portal frame */}
+      <div className="absolute inset-x-[2%] inset-y-0 rounded-t-[2.75rem] border-x-[10px] border-t-[10px] border-[#69452d] shadow-[inset_0_1px_0_rgba(255,236,190,0.8),0_12px_30px_rgba(39,26,16,0.22)] pointer-events-none" />
+      <div className="absolute inset-x-[2.7%] top-2 h-3 rounded-full bg-gradient-to-r from-transparent via-[#f5d898] to-transparent opacity-80" />
+
+      {/* Double doors swing outward from their outer hinges */}
+      <div className="absolute inset-x-[3%] inset-y-0 overflow-hidden rounded-t-[2.5rem]">
+        <motion.div
+          animate={{ rotateY: opened ? -78 : 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 1.35, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-y-0 left-0 w-1/2 origin-left"
+          style={{ transformStyle: "preserve-3d", zIndex: opened ? 1 : 20 }}
+        >
+          <GatePanel side="left" />
+        </motion.div>
+        <motion.div
+          animate={{ rotateY: opened ? 78 : 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 1.35, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-y-0 right-0 w-1/2 origin-right"
+          style={{ transformStyle: "preserve-3d", zIndex: opened ? 1 : 20 }}
+        >
+          <GatePanel side="right" />
+        </motion.div>
       </div>
-
-      {/* Left gate panel */}
-      <motion.div
-        animate={{ x: opened ? "-105%" : "0%", rotate: opened ? -8 : 0 }}
-        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute left-0 bottom-0 w-1/2 h-full origin-left"
-        style={{ zIndex: opened ? 1 : 20 }}
-      >
-        <GatePanel side="left" />
-      </motion.div>
-
-      {/* Right gate panel */}
-      <motion.div
-        animate={{ x: opened ? "105%" : "0%", rotate: opened ? 8 : 0 }}
-        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute right-0 bottom-0 w-1/2 h-full origin-right"
-        style={{ zIndex: opened ? 1 : 20 }}
-      >
-        <GatePanel side="right" />
-      </motion.div>
     </div>
   );
 }
 
 function GatePanel({ side }: { side: "left" | "right" }) {
   return (
-    <div className="w-full h-full relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#7a4f2c] to-[#5a3b22]" />
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div
-          key={i}
-          className="absolute top-0 bottom-0 w-px bg-[#3a2410]"
-          style={{ left: `${(i + 1) * (100 / 7)}%` }}
-        />
-      ))}
-      <svg viewBox="0 0 200 400" preserveAspectRatio="none" className="absolute top-0 w-full h-full">
-        <path d="M 0 0 L 200 0 L 200 40 Q 100 60 0 40 Z" fill="#fdf8ee" />
-        <path d="M 0 40 Q 100 60 200 40" fill="none" stroke="#3a2410" strokeWidth="2" />
-      </svg>
-      <div className="absolute top-1/4 left-4 right-4 h-3 bg-[#3a2410]" />
-      <div className="absolute bottom-1/3 left-4 right-4 h-3 bg-[#3a2410]" />
-      <div className="absolute inset-y-1/4 left-6 right-6">
-        <div className="absolute top-0 left-0 w-full h-2 bg-[#3a2410] origin-left rotate-12" />
-        <div className="absolute top-0 left-0 w-full h-2 bg-[#3a2410] origin-left -rotate-12" />
+    <div
+      className="relative h-full w-full overflow-hidden border-x border-[#2b1b12]/60 bg-gradient-to-br from-[#9a6840] via-[#75492e] to-[#432a1d] shadow-[inset_0_0_40px_rgba(31,18,10,0.48)]"
+      style={{ backgroundImage: "linear-gradient(135deg, rgba(255,228,180,.12), transparent 45%), repeating-linear-gradient(90deg, transparent 0, transparent 47px, rgba(37,22,13,.24) 48px, rgba(255,220,160,.14) 50px, transparent 52px)" }}
+    >
+      <div className="absolute inset-x-[7%] inset-y-[5%] rounded-t-[1.8rem] border border-[#f1d49a]/70 shadow-[inset_0_0_0_5px_rgba(48,29,17,0.28),0_0_20px_rgba(255,220,160,0.08)]" />
+      <div className="absolute inset-x-[11%] inset-y-[13%] rounded-t-[1.2rem] border border-[#eac889]/45 bg-gradient-to-b from-[#f3d294]/10 to-[#28180f]/20" />
+      <div className="absolute inset-x-[14%] top-[17%] h-[28%] rounded-t-[0.9rem] border border-[#f5d99f]/35 bg-gradient-to-br from-[#b77e4b]/30 to-[#3a2419]/20" />
+      <div className="absolute inset-x-[14%] bottom-[17%] h-[25%] rounded-t-[0.9rem] border border-[#f5d99f]/35 bg-gradient-to-br from-[#b77e4b]/20 to-[#3a2419]/30" />
+
+      {/* Brass handles meet at the center seam */}
+      <div className={`absolute top-1/2 -translate-y-1/2 ${side === "left" ? "right-[7%]" : "left-[7%]"} flex h-20 w-9 items-center justify-center rounded-full border border-[#ffe5a8]/80 bg-gradient-to-b from-[#f8d98e] via-[#ba823b] to-[#805323] shadow-[0_4px_14px_rgba(22,13,6,0.45),inset_0_1px_2px_rgba(255,255,255,0.8)]`}>
+        <span className="h-12 w-2 rounded-full bg-[#583719]/75 shadow-[inset_0_1px_2px_rgba(0,0,0,0.55)]" />
       </div>
-      <div className={`absolute top-6 ${side === "left" ? "left-3" : "right-3"} w-4 h-4 rounded-full bg-[#1a0e05] shadow-inner`} />
-      <div className={`absolute bottom-6 ${side === "left" ? "left-3" : "right-3"} w-4 h-4 rounded-full bg-[#1a0e05] shadow-inner`} />
+
+      <div className={`absolute top-5 ${side === "left" ? "left-5" : "right-5"} flex gap-2`}>
+        {[0, 1, 2].map((stud) => (
+          <span key={stud} className="h-2 w-2 rounded-full border border-[#ffe7ad] bg-[#bf8d4e] shadow-[0_1px_4px_rgba(0,0,0,0.5)]" />
+        ))}
+      </div>
     </div>
   );
 }
