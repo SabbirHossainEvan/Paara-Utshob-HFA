@@ -3,8 +3,8 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import {
-  PaaraUtshobLogo,
   BuntingBanner,
   StringLights,
   FallingPetals,
@@ -115,7 +115,15 @@ export default function Hero() {
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
-            <PaaraUtshobLogo width={220} className="drop-shadow-md" />
+            <Image
+              src="/paara-logo.png"
+              alt="Paara Utshob Community Festival"
+              width={520}
+              height={216}
+              priority
+              unoptimized
+              className="h-auto w-[min(84vw,520px)] drop-shadow-md"
+            />
           </motion.div>
         </motion.div>
 
