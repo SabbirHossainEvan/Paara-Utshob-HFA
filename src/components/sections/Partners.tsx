@@ -26,7 +26,6 @@ export default function PartnersSection() {
               className="h-[82px] w-[174px] object-contain"
             />
           }
-          description={`Heroes for All is a community-led movement of "Warriors of Change" — volunteers, educators, and citizens working to change the country through kindness, one para at a time.`}
           index={0}
         />
         <PartnerCard
@@ -41,7 +40,6 @@ export default function PartnersSection() {
               className="h-[98px] w-[104px] object-contain"
             />
           }
-          description="Baridhara Society hosts the festival on its tree-lined avenues and supports every logistical detail, from road closures to guest comfort."
           index={1}
         />
         <PartnerCard
@@ -56,7 +54,6 @@ export default function PartnersSection() {
               className="h-[90px] w-[90px] object-contain"
             />
           }
-          description="Dhaka North City Corporation supports the festival's permits, sanitation, and public safety — keeping the streets safe and clean for every guest."
           index={2}
         />
       </div>
@@ -88,12 +85,10 @@ export default function PartnersSection() {
 function PartnerCard({
   label,
   logo,
-  description,
   index,
 }: {
   label: string;
   logo: React.ReactNode;
-  description: string;
   index: number;
 }) {
   return (
@@ -139,7 +134,6 @@ function PartnerCard({
         transition={{ delay: index * 0.12 + 0.5, duration: 0.6 }}
         className="relative mt-4 text-muted-foreground text-sm leading-relaxed"
       >
-        {description}
       </motion.p>
     </motion.div>
   );
