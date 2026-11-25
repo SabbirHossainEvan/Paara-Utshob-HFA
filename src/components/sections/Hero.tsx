@@ -26,9 +26,14 @@ export default function Hero() {
   const [opened, setOpened] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setOpened(true), 800);
-    return () => clearTimeout(t);
-  }, []);
+    document.documentElement.style.overflow = opened ? "" : "hidden";
+    document.body.style.overflow = opened ? "" : "hidden";
+
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    };
+  }, [opened]);
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#5fa8d3] via-[#a8d8e8] to-[#fdf8ee]">
@@ -98,14 +103,6 @@ export default function Hero() {
         className="relative z-20 flex flex-col items-center justify-center min-h-screen px-6 pt-24 pb-32 text-center"
       >
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-        >
-          <CurvedSlogan />
-        </motion.div>
-
-        <motion.div
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.4, type: "spring", stiffness: 80 }}
@@ -125,6 +122,20 @@ export default function Hero() {
               className="h-auto w-[min(84vw,520px)] drop-shadow-md"
             />
           </motion.div>
+        </motion.div>
+
+        {opened && <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.65 }}
+          className="flex flex-col items-center"
+        >
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+        >
+          <CurvedSlogan />
         </motion.div>
 
         <motion.p
@@ -197,14 +208,15 @@ export default function Hero() {
             </div>
           </motion.div>
         </motion.div>
+        </motion.div>}
 
         <motion.button
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 2.3 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => setOpened((v) => !v)}
+          onClick={() => setOpened(true)}
           className="mt-10 group relative inline-flex items-center gap-2 px-7 py-3 rounded-full bg-foreground text-background font-semibold shadow-lg hover:shadow-2xl transition-all overflow-hidden"
         >
           {/* Ripple effect on hover */}
@@ -215,7 +227,7 @@ export default function Hero() {
             transition={{ duration: 0.6 }}
           />
           <span className="relative">
-            {opened ? "Walk through the gate" : "Open the gate"}
+            {opened ? "The gate is open" : "Open the gate"}
           </span>
           <motion.span
             animate={{ y: [0, 4, 0] }}
@@ -227,7 +239,7 @@ export default function Hero() {
         </motion.button>
       </motion.div>
 
-      <motion.div
+      {opened && <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3 }}
@@ -241,7 +253,7 @@ export default function Hero() {
           <span className="text-xs uppercase tracking-widest">Scroll to explore</span>
           <ChevronDown className="w-5 h-5" />
         </motion.div>
-      </motion.div>
+      </motion.div>}
     </section>
   );
 }
