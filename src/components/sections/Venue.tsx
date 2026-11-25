@@ -185,7 +185,7 @@ export default function VenueSection() {
           </motion.div>
 
           <motion.a
-            href="https://www.google.com/maps/search/?api=1&query=Baridhara+Diplomatic+Zone+Dhaka"
+            href="https://maps.app.goo.gl/CtL3FMEUfijgRPbFA"
             target="_blank"
             rel="noreferrer"
             whileHover={{ scale: 1.04 }}
