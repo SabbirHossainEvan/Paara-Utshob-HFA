@@ -7,7 +7,7 @@ import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 
-const QR_TARGET_URL = "https://www.facebook.com/share/1CWZSQNgBB/";
+const QR_TARGET_URL = "https://eventa.live/events/paara-utshob-2026";
 
 export default function RsvpSection() {
   const [name, setName] = useState("");
@@ -160,10 +160,10 @@ export default function RsvpSection() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="group bg-card rounded-3xl border-2 border-[#ead9b6] shadow-xl hover:shadow-2xl transition-all p-6 flex-1 flex flex-col items-center justify-center text-center hover:border-primary/60 relative overflow-hidden"
-            aria-label="Scan QR code to open the Paara Utshob Facebook page"
+            aria-label="Scan QR code to open the Paara Utshob event page"
           >
             <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground font-semibold mb-3">
-              Scan for more
+              Scan For Registration
             </p>
             <div className="w-44 h-44 rounded-2xl bg-white p-3 shadow-inner border-2 border-primary/30 group-hover:border-primary/60 transition-colors glow-pulse">
               <QRCodeSVG
@@ -180,7 +180,7 @@ export default function RsvpSection() {
             </p>
             <p className="mt-1 inline-flex items-center gap-1 text-xs text-primary font-semibold group-hover:underline">
               <ExternalLink className="w-3 h-3" />
-              Or tap to open on Facebook
+              Or tap to open the event registration page
             </p>
           </motion.a>
         </motion.div>
