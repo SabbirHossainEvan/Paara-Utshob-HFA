@@ -1,12 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  SectionHeading,
-  HeroesForAllLogo,
-  BaridharaSocietyLogo,
-  DNCCLogo,
-} from "@/components/decorations";
+import Image from "next/image";
+import { SectionHeading } from "@/components/decorations";
 
 export default function PartnersSection() {
   return (
@@ -20,19 +16,46 @@ export default function PartnersSection() {
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
         <PartnerCard
           label="Organised by"
-          logo={<HeroesForAllLogo width={170} />}
+          logo={
+            <Image
+              src="/partners/heroes-for-all.png"
+              alt="Heroes for All — Warriors of Change"
+              width={139}
+              height={66}
+              unoptimized
+              className="h-[82px] w-[174px] object-contain"
+            />
+          }
           description={`Heroes for All is a community-led movement of "Warriors of Change" — volunteers, educators, and citizens working to change the country through kindness, one para at a time.`}
           index={0}
         />
         <PartnerCard
           label="In collaboration with"
-          logo={<BaridharaSocietyLogo width={150} />}
+          logo={
+            <Image
+              src="/partners/baridhara-society.svg"
+              alt="Baridhara Society"
+              width={120}
+              height={162}
+              unoptimized
+              className="h-[98px] w-[104px] object-contain"
+            />
+          }
           description="Baridhara Society hosts the festival on its tree-lined avenues and supports every logistical detail, from road closures to guest comfort."
           index={1}
         />
         <PartnerCard
           label="In association with"
-          logo={<DNCCLogo width={140} />}
+          logo={
+            <Image
+              src="/partners/dncc.png"
+              alt="Dhaka North City Corporation"
+              width={78}
+              height={78}
+              unoptimized
+              className="h-[90px] w-[90px] object-contain"
+            />
+          }
           description="Dhaka North City Corporation supports the festival's permits, sanitation, and public safety — keeping the streets safe and clean for every guest."
           index={2}
         />
