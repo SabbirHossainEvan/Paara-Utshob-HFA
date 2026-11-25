@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   SectionHeading,
   FloralCorner,
   CurvedSlogan,
-  PaaraUtshobLogo,
   FloatingHeart,
 } from "@/components/decorations";
 
@@ -53,7 +53,14 @@ export default function WelcomeSection() {
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
-            <PaaraUtshobLogo width={180} />
+            <Image
+              src="/paara-logo.png"
+              alt="Paara Utshob Community Festival"
+              width={520}
+              height={216}
+              unoptimized
+              className="h-auto w-[250px] md:w-[300px] drop-shadow-md"
+            />
           </motion.div>
           <div className="mt-2">
             <CurvedSlogan />

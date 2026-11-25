@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PaaraUtshobLogo, BuntingBanner, RisingLanterns } from "@/components/decorations";
+import Image from "next/image";
+import { BuntingBanner, RisingLanterns } from "@/components/decorations";
 import { Phone, MapPin, CalendarDays } from "lucide-react";
 
 export default function Footer() {
@@ -26,7 +27,14 @@ export default function Footer() {
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
-            <PaaraUtshobLogo width={170} onDark />
+            <Image
+              src="/paara-logo.png"
+              alt="Paara Utshob Community Festival"
+              width={520}
+              height={216}
+              unoptimized
+              className="h-auto w-[250px] md:w-[300px] drop-shadow-md"
+            />
           </motion.div>
         </motion.div>
 
