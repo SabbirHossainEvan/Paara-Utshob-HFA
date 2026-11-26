@@ -222,7 +222,7 @@ export default function Hero() {
           onClick={() => setOpened(true)}
           aria-expanded={opened}
           style={{ top: "calc(100vh - clamp(160px, 24vh, 295px))" }}
-          className="group absolute left-1/2 z-30 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-foreground px-7 py-3 font-semibold text-background shadow-lg transition-all hover:shadow-2xl overflow-hidden"
+          className="group absolute left-1/2 z-30 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/35 bg-[#1b6b3a] px-7 py-3 font-semibold text-white shadow-[0_8px_24px_rgba(27,107,58,0.35)] transition-all hover:bg-[#14532d] hover:shadow-[0_12px_30px_rgba(27,107,58,0.45)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1b6b3a]/40 active:bg-[#0e4223] overflow-hidden"
         >
           {/* Ripple effect on hover */}
           <motion.span
