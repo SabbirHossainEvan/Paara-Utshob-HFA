@@ -211,7 +211,9 @@ export default function Hero() {
         </motion.div>
         </motion.div>}
 
-        <motion.button
+      </motion.div>
+
+      {!opened && <motion.button
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -219,7 +221,8 @@ export default function Hero() {
           whileTap={{ scale: 0.95 }}
           onClick={() => setOpened(true)}
           aria-expanded={opened}
-          className="mt-10 group relative inline-flex items-center gap-2 px-7 py-3 rounded-full bg-foreground text-background font-semibold shadow-lg hover:shadow-2xl transition-all overflow-hidden"
+          style={{ top: "calc(100vh - clamp(160px, 24vh, 295px))" }}
+          className="group absolute left-1/2 z-30 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-foreground px-7 py-3 font-semibold text-background shadow-lg transition-all hover:shadow-2xl overflow-hidden"
         >
           {/* Ripple effect on hover */}
           <motion.span
@@ -229,16 +232,11 @@ export default function Hero() {
             transition={{ duration: 0.6 }}
           />
           <span className="relative">
-            {opened ? "Gate Opened" : "Open The Gate of Kindnes"}
+            Open The Gate of Kindness
           </span>
-          <motion.span
-            animate={{ y: [0, 4, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="relative"
-          >
-          </motion.span>
+          <ChevronDown className="relative h-4 w-4" />
         </motion.button>
-      </motion.div>
+      }
 
       {opened && <motion.div
         initial={{ opacity: 0 }}
