@@ -78,20 +78,20 @@ const HIGHLIGHTS = [
 
 export default function HighlightsSection() {
   return (
-    <section className="relative py-24 md:py-32 px-6 bg-gradient-to-b from-[#fbe9c4]/30 via-[#fdf8ee] to-[#fbe9c4]/40 paper-grain overflow-hidden">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#fbe9c4]/30 via-[#fdf8ee] to-[#fbe9c4]/40 px-3 py-24 paper-grain sm:px-6 md:py-32">
       <SectionHeading
         kicker="The only street fest in Dhaka that includes"
         title="A day full of wonder"
         subtitle="Thirteen curated experiences that turn one Baridhara afternoon into a memory your family will talk about for years."
       />
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 md:gap-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 md:gap-6">
         {HIGHLIGHTS.map((h, i) => {
           const Icon = h.icon;
           return (
             <HighlightCard
               key={h.title}
-              icon={<Icon className="w-5 h-5 sm:w-7 sm:h-7" />}
+              icon={<Icon className="h-4 w-4 sm:h-7 sm:w-7" />}
               title={h.title}
               color={h.color}
               index={i}
@@ -159,16 +159,16 @@ function HighlightCard({
         transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
         transformStyle: "preserve-3d",
       }}
-      className="group relative grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 rounded-2xl border-2 border-[#ead9b6] bg-card p-4 shadow-md transition-shadow hover:shadow-2xl overflow-hidden sm:block sm:p-6"
+      className="group relative flex flex-col items-center gap-2 overflow-hidden rounded-xl border border-[#ead9b6] bg-card p-2 text-center shadow-md transition-shadow hover:shadow-2xl sm:block sm:rounded-2xl sm:border-2 sm:p-6 sm:text-left"
     >
       {/* Color splash on hover */}
       <div
-        className="absolute -top-8 -right-8 h-24 w-24 rounded-full opacity-10 transition-opacity duration-300 group-hover:opacity-40 sm:-top-10 sm:-right-10 sm:h-32 sm:w-32"
+        className="absolute -right-5 -top-5 h-16 w-16 rounded-full opacity-10 transition-opacity duration-300 group-hover:opacity-40 sm:-right-10 sm:-top-10 sm:h-32 sm:w-32"
         style={{ background: color }}
       />
       {/* Animated icon bounces on hover */}
       <motion.div
-        className="relative mb-0 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm sm:mb-4 sm:h-14 sm:w-14"
+        className="relative mb-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg shadow-sm sm:mb-4 sm:h-14 sm:w-14 sm:rounded-xl"
         style={{ background: `${color}22`, color }}
         whileHover={{ scale: 1.15, rotate: [0, -8, 8, 0] }}
         transition={{ duration: 0.5 }}
@@ -182,7 +182,7 @@ function HighlightCard({
           transition={{ duration: 1.6, repeat: Infinity, delay: index * 0.1 }}
         />
       </motion.div>
-      <h3 className="mb-0 font-[family-name:var(--font-playfair)] text-lg font-bold text-foreground sm:mb-2 sm:text-xl">
+      <h3 className="mb-0 w-full break-words font-[family-name:var(--font-playfair)] text-xs font-bold leading-tight text-foreground sm:mb-2 sm:text-xl sm:leading-normal">
         {title}
       </h3>
       {/* Bottom accent line draws in */}
@@ -191,7 +191,7 @@ function HighlightCard({
         whileInView={{ width: "100%" }}
         viewport={{ once: true }}
         transition={{ delay: 0.4 + index * 0.05, duration: 0.8 }}
-        className="col-span-2 mt-0 h-[3px] rounded-full sm:mt-4 sm:h-1"
+        className="mt-0 h-[3px] w-full rounded-full sm:mt-4 sm:h-1"
         style={{ background: color }}
       />
     </motion.article>
